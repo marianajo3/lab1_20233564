@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Historial de Pedidos</title>
+</head>
+<body>
+<h1>Historial de Pedidos</h1>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Tipo de servicio</th>
+        <th>Estado</th>
+        <th>Tiempo total</th>
+        <th>Total</th>
+        <th>Detalle</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="order : ${orders}">
+        <td th:text="${order.id}"></td>
+        <td th:text="${order.cliente}"></td>
+        <td th:text="${order.tipoServicio}"></td>
+        <td th:text="${order.estado}"></td>
+        <td th:text="${order.tiempoTotal} + ' min'"></td>
+        <td th:text="'S/ ' + ${order.total}"></td>
+        <td>
+            <a th:href="@{/orders/summary/{id}(id=${order.id})}">Ver resumen</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<br>
+<a th:href="@{/orders/new}">Registrar nuevo pedido</a>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Pedido</title>
+    <h1>Selecciona platos, define el tipo de servicio y registra el pedido con validaciones simples.</h1>
+</head>
+<body>
+<h1>Crear Pedido</h1>
+
+<div th:if="${error}" style="color:red;">
+    <p th:text="${error}"></p>
+</div>
+
+<form th:action="@{/orders/create}" method="post">
+    <div>
+        <label>Nombre del cliente:</label>
+        <input type="text" name="cliente">
+    </div>
+
+    <div>
+        <label>Tipo de servicio:</label>
+        <select name="tipoServicio">
+            <option value="">-- Seleccione --</option>
+            <option value="PARA_LLEVAR">Para llevar</option>
+            <option value="EN_MESA">En mesa</option>
+        </select>
+    </div>
+
+    <h3>Menú disponible</h3>
+    <div th:each="dish : ${menu}">
+        <input type="checkbox" name="dishIds" th:value="${dish.id}">
+        <span th:text="${dish.nombre}"></span> -
+        S/ <span th:text="${dish.precio}"></span> -
+        <span th:text="${dish.tipo}"></span> -
+        <span th:text="${dish.tiempo}"></span> min
+    </div>
+
+    <br>
+    <button type="submit">Crear pedido</button>
+</form>
+
+<br>
+<a th:href="@{/orders/historial_pedidos}">Ir al historial</a>
+</body>
+</html>

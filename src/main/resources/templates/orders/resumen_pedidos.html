@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Resumen del Pedido</title>
+</head>
+<body>
+<h1>Resumen del Pedido</h1>
+
+<p><strong>ID:</strong> <span th:text="${order.id}"></span></p>
+<p><strong>Cliente:</strong> <span th:text="${order.cliente}"></span></p>
+<p><strong>Tipo de servicio:</strong> <span th:text="${order.tipoServicio}"></span></p>
+<p><strong>Estado actual:</strong> <span th:text="${order.estado}"></span></p>
+<p><strong>Tiempo total estimado:</strong> <span th:text="${order.tiempoTotal}"></span> min</p>
+<p><strong>Total:</strong> S/ <span th:text="${order.total}"></span></p>
+
+<h3>Platos seleccionados</h3>
+<ul>
+    <li th:each="dish : ${order.platos}">
+        <span th:text="${dish.nombre}"></span> -
+        S/ <span th:text="${dish.precio}"></span> -
+        <span th:text="${dish.tiempo}"></span> min
+    </li>
+</ul>
+
+<form th:if="${order.estado.name() != 'ENTREGADO'}"
+      th:action="@{/orders/advance/{id}(id=${order.id})}" method="post">
+    <button type="submit">Avanzar estado</button>
+</form>
+
+<br>
+<a th:href="@{/orders/new}">Nuevo pedido</a>
+<br>
+<a th:href="@{/orders/history}">Ver historial</a>
+</body>
+</html>
